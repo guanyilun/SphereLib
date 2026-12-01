@@ -17,3 +17,4 @@ import SphereLib.Wigner.SmallD
 import SphereLib.Wigner.SmallDSymmetry
 import SphereLib.Wigner.SmallDValues
 import SphereLib.Wigner.SmallDGenerating
+import SphereLib.Wigner.SmallDOrthogonality
