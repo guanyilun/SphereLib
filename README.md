@@ -1,0 +1,38 @@
+# SphereLib
+
+Lean 4 results about functions on the sphere, built on Mathlib: Legendre polynomials, Wigner 3j symbols and small-d
+functions, and the concentration (Slepian) operator on a spherical cap.  Started 2026-11-30.
+
+Every theorem here is checked by Lean; `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Contents
+
+| module | what it proves |
+|---|---|
+| `Legendre.Basic`, `Recurrence` | facts about Mathlib's shifted Legendre polynomials; the three-term recurrence |
+| `Legendre.Orthogonality`, `Norm` | `∫₀¹ xᵏ P̃ₙ = 0` for `k < n`; `∫₀¹ P̃ₙ² = 1/(2n+1)` |
+| `Wigner.ThreeJ` | the 3j symbol for integer angular momenta, by Racah's formula |
+| `Wigner.Swap`, `Cyclic`, `Flip` | column swap and cyclic permutation; flipping all `m` |
+| `Wigner.SpecialValues` | `(j j 0; m -m 0) = (-1)^(j-m)/√(2j+1)` |
+| `Wigner.SmallD` | the small-d functions `d^l_{m'm}(β)` (Varshalovich convention, `d^1_{10} = -sin β/√2`) |
+| `Spectral.ThresholdShift` | eigenvalue counts under a Hilbert–Schmidt perturbation |
+| `Slepian.CapBlocks` | the band-limited cap concentration operator, block by azimuthal order |
+| `Slepian.Threshold`, `VarianceCount` | the plunge threshold; plunge count bounded by `tr(A - A²)` |
+| `Slepian.CapPlungeHypotheses`, `CapPlungeLaw` | the fixed-cap plunge law `N/(L log L) → (2/π²) sin Θ log((1-ε)/ε)`, from four named analytic inputs |
+
+The analytic inputs of the plunge law and more Wigner identities (symmetries, orthogonality, the generating
+function) are being proved; they are added here as they are checked and curated.
+
+## Build
+
+```sh
+lake exe cache get   # Mathlib's prebuilt files
+lake build
+```
+
+Lean `v4.36.0-rc2`, Mathlib `v4.36.0-rc2` (see `lean-toolchain`, `lakefile.toml`).
+
+## How it is written
+
+Statements are written by hand.  Many proofs were found by language-model agents and accepted only after Lean
+checked them and the whole library still built.
