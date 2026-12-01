@@ -18,3 +18,6 @@ import SphereLib.Wigner.SmallDSymmetry
 import SphereLib.Wigner.SmallDValues
 import SphereLib.Wigner.SmallDGenerating
 import SphereLib.Wigner.SmallDOrthogonality
+import SphereLib.Analysis.MomentsToCount
+import SphereLib.Slepian.CapPlungeLawAnalytic
+import SphereLib.Wigner.SmallDLegendre
