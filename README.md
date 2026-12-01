@@ -15,13 +15,19 @@ Every theorem here is checked by Lean; `#print axioms` shows only `propext`, `Cl
 | `Wigner.Swap`, `Cyclic`, `Flip` | column swap and cyclic permutation; flipping all `m` |
 | `Wigner.SpecialValues` | `(j j 0; m -m 0) = (-1)^(j-m)/√(2j+1)` |
 | `Wigner.SmallD` | the small-d functions `d^l_{m'm}(β)` (Varshalovich convention, `d^1_{10} = -sin β/√2`) |
+| `Wigner.SmallDSymmetry`, `SmallDValues` | index swap and negation, angle negation, the supplementary angle; values at `β = 0, π` |
+| `Wigner.SmallDGenerating` | `d^l_{m'm}` as a coefficient of `(c X + s)^(l+m) (-s X + c)^(l-m)` |
+| `Wigner.SmallDOrthogonality` | orthonormal rows; the three-term recursion in `l`; `∫₀^π d^l d^{l'} sin β = 2δ/(2l+1)` |
+| `Wigner.SmallDLegendre` | `d^l_00(β) = P_l(cos β)`; `d^l_m0` as a normalized associated Legendre function |
+| `Analysis.MomentsToCount` | the method of moments on `[0,1]`: weighted moments to a count on `(ε, 1-ε)`, uniformly |
 | `Spectral.ThresholdShift` | eigenvalue counts under a Hilbert–Schmidt perturbation |
 | `Slepian.CapBlocks` | the band-limited cap concentration operator, block by azimuthal order |
 | `Slepian.Threshold`, `VarianceCount` | the plunge threshold; plunge count bounded by `tr(A - A²)` |
 | `Slepian.CapPlungeHypotheses`, `CapPlungeLaw` | the fixed-cap plunge law `N/(L log L) → (2/π²) sin Θ log((1-ε)/ε)`, from four named analytic inputs |
+| `Slepian.CapPlungeLawAnalytic` | three of the inputs proved: eigenvalues in `[0,1]`, the total variance law, the bulk variance law; the plunge law from the bulk count law alone, and from the bulk moment laws |
+| `Internal` | machine-found proofs behind the public statements, kept as found |
 
-The analytic inputs of the plunge law and more Wigner identities (symmetries, orthogonality, the generating
-function) are being proved; they are added here as they are checked and curated.
+The remaining input of the plunge law, the bulk count law, reduces to the bulk moment laws, which are being proved.
 
 ## Build
 
@@ -36,3 +42,7 @@ Lean `v4.36.0-rc2`, Mathlib `v4.36.0-rc2` (see `lean-toolchain`, `lakefile.toml`
 
 Statements are written by hand.  Many proofs were found by language-model agents and accepted only after Lean
 checked them and the whole library still built.
+
+## License
+
+Apache License 2.0, the license of Mathlib (see `LICENSE`).
