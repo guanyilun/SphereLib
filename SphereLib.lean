@@ -14,3 +14,6 @@ import SphereLib.Slepian.CapPlungeLaw
 import SphereLib.Wigner.Swap
 import SphereLib.Wigner.Cyclic
 import SphereLib.Wigner.SmallD
+import SphereLib.Wigner.SmallDSymmetry
+import SphereLib.Wigner.SmallDValues
+import SphereLib.Wigner.SmallDGenerating
