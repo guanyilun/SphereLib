@@ -45,4 +45,4 @@ checked them and the whole library still built.
 
 ## License
 
-Apache License 2.0, the license of Mathlib (see `LICENSE`).
+Copyright 2026 Yilun Guan.  Licensed under the Apache License 2.0, the license of Mathlib (see `LICENSE`).
