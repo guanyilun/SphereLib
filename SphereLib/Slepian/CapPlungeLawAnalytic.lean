@@ -1,30 +1,30 @@
 import Mathlib
 import SphereLib.Slepian.CapPlungeLaw
 import SphereLib.Analysis.MomentsToCount
-import SphereLib.Internal.formalize_H0.H0
-import SphereLib.Internal.lean_service.T2
-import SphereLib.Internal.lean_service.T3
+import SphereLib.Slepian.Internal.SpectrumInUnit
+import SphereLib.Slepian.Internal.TotalVariance
+import SphereLib.Slepian.Internal.BulkVariance
 
 /-!
 # The fixed-cap plunge law, conditional only on its analytic inputs
 
-`SpectrumInUnit` (H0) is proved (`SphereLib.Internal.formalize_H0.H0.main`, by the formalization system, 2026-11-30),
+`SpectrumInUnit` (H0) is proved (`SphereLib.Slepian.Internal.SpectrumInUnit.main`, by the formalization system, 2026-11-30),
 so the plunge law of `CapPlungeLaw` needs only `BulkCountLaw` (H1), `TotalVarianceLaw` (H2) and `BulkVarianceLaw`
-(H3).  H2 and H3 are proved too (`SphereLib.Internal.lean_service.T2.main` and `.T3.main`, by the formalization
+(H3).  H2 and H3 are proved too (`SphereLib.Slepian.Internal.TotalVariance.main` and `.T3.main`, by the formalization
 service, 2026-12-01), so `capPlunge_law_of_bulkCount` leaves only H1.
 -/
 
 namespace SphereLib.Slepian
 
-theorem spectrumInUnit (Θ : ℝ) : SpectrumInUnit Θ := SphereLib.Internal.formalize_H0.H0.main Θ
+theorem spectrumInUnit (Θ : ℝ) : SpectrumInUnit Θ := SphereLib.Slepian.Internal.SpectrumInUnit.main Θ
 
 /-- H2: the total variance law, for `0 < Θ ≤ π/2`. -/
 theorem totalVarianceLaw (Θ : ℝ) (hΘ : 0 < Θ) (hΘ' : Θ ≤ Real.pi / 2) : TotalVarianceLaw Θ :=
-  SphereLib.Internal.lean_service.T2.main Θ hΘ hΘ'
+  SphereLib.Slepian.Internal.TotalVariance.main Θ hΘ hΘ'
 
 /-- H3: the bulk variance law, for `0 < Θ ≤ π/2`. -/
 theorem bulkVarianceLaw (Θ : ℝ) (hΘ : 0 < Θ) (hΘ' : Θ ≤ Real.pi / 2) : BulkVarianceLaw Θ :=
-  SphereLib.Internal.lean_service.T3.main Θ hΘ hΘ'
+  SphereLib.Slepian.Internal.BulkVariance.main Θ hΘ hΘ'
 
 theorem capPlunge_law_of_analytic (Θ ε : ℝ) (hΘ : 0 < Θ) (hΘ' : Θ ≤ Real.pi / 2) (hε : 0 < ε) (hε' : ε < 1 / 2)
     (h1 : BulkCountLaw Θ ε) (h2 : TotalVarianceLaw Θ) (h3 : BulkVarianceLaw Θ) :

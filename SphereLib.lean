@@ -21,3 +21,7 @@ import SphereLib.Wigner.SmallDOrthogonality
 import SphereLib.Analysis.MomentsToCount
 import SphereLib.Slepian.CapPlungeLawAnalytic
 import SphereLib.Wigner.SmallDLegendre
+import SphereLib.Slepian.BulkCountInputs
+import SphereLib.Slepian.PlungeLaw
+import SphereLib.Slepian.Zones
+import SphereLib.Slepian.SpinBlocks

@@ -3,6 +3,10 @@
 Lean 4 results about functions on the sphere, built on Mathlib: Legendre polynomials, Wigner 3j symbols and small-d
 functions, and the concentration (Slepian) operator on a spherical cap.  Started 2026-11-30.
 
+The main theorem is the **plunge law for spherical caps** (`SphereLib.Slepian.capPlunge_law`): for band limit `L`, a
+polar cap of radius `0 < Θ < π` and `0 < ε < 1/2`, the number of eigenvalues of the concentration operator in
+`(ε, 1-ε)` satisfies `N / (L log L) → (2/π²) sin Θ log((1-ε)/ε)`.
+
 Every theorem here is checked by Lean; `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Contents
@@ -25,9 +29,11 @@ Every theorem here is checked by Lean; `#print axioms` shows only `propext`, `Cl
 | `Slepian.Threshold`, `VarianceCount` | the plunge threshold; plunge count bounded by `tr(A - A²)` |
 | `Slepian.CapPlungeHypotheses`, `CapPlungeLaw` | the fixed-cap plunge law `N/(L log L) → (2/π²) sin Θ log((1-ε)/ε)`, from four named analytic inputs |
 | `Slepian.CapPlungeLawAnalytic` | three of the inputs proved: eigenvalues in `[0,1]`, the total variance law, the bulk variance law; the plunge law from the bulk count law alone, and from the bulk moment laws |
-| `Internal` | machine-found proofs behind the public statements, kept as found |
-
-The remaining input of the plunge law, the bulk count law, reduces to the bulk moment laws, which are being proved.
+| `Analysis.KernelForms` | cyclic moments, Hilbert–Schmidt norms and form bounds of integral kernels |
+| `Slepian.CapKernel`, `BulkCountInputs` | the block kernel; the sinc model, its moments, and the two analytic inputs `CapComparison`, `ModelLaw` |
+| `Slepian.PlungeLaw` | **the plunge law for every cap** (`capPlunge_law`), its ingredients, and every spectral function `σ g(σ)` of `σ = λ(1-λ)` per bulk block (`spectral_block_law`) |
+| `Slepian.Zones`, `SpinBlocks` | definitions for zones (bands between two caps) and for spin-weighted fields on a cap; their plunge laws are in progress |
+| `Slepian.Internal`, `Analysis.Internal`, `Wigner.Internal` | machine-found proofs behind the public statements, organized by topic; `PROVENANCE.md` maps each module to its origin |
 
 ## Build
 

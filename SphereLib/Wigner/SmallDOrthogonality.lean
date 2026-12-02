@@ -1,7 +1,7 @@
 import Mathlib
-import SphereLib.Wigner.Internal.WD_unitary_whole
-import SphereLib.Wigner.Internal.WD_recursion_whole
-import SphereLib.Wigner.Internal.WORTH
+import SphereLib.Wigner.Internal.Unitarity.Proof
+import SphereLib.Wigner.Internal.Recursion.Proof
+import SphereLib.Wigner.Internal.IntegralOrthogonality
 
 /-!
 # Orthogonality and recursion of the Wigner small-d functions
@@ -19,16 +19,16 @@ namespace SphereLib.Wigner
 
 /-- The rows of `d^l(β)` are orthonormal. -/
 theorem smallD_orthonormal : ∀ (l : ℕ) (m' m'' : ℤ) (β : ℝ), |m'| ≤ l → |m''| ≤ l → ∑ m ∈ Finset.Icc (-(l : ℤ)) l, smallD l m' m β * smallD l m'' m β = if m' = m'' then 1 else 0 :=
-  Internal.WD_unitary_whole.main
+  Internal.Unitarity.Proof.main
 
 /-- The three-term recursion in `l`. -/
 theorem smallD_recursion : ∀ (l : ℕ) (m' m : ℤ) (β : ℝ), 1 ≤ l → |m'| ≤ l → |m| ≤ l → smallDAlpha (l + 1) m' m * smallD (l + 1) m' m β = (2 * l + 1) * (Real.cos β - m' * m / (l * (l + 1))) * smallD l m' m β - smallDAlpha l m' m * smallD (l - 1) m' m β :=
-  Internal.WD_recursion_whole.main
+  Internal.Recursion.Proof.main
 
 /-- Orthogonality in `l` of `d^l_{m'm}` against the weight `sin β` on `[0, π]`. -/
 theorem smallD_integral_orthogonal : ∀ (l l' : ℕ) (m' m : ℤ), |m'| ≤ (l : ℤ) → |m| ≤ (l : ℤ) → |m'| ≤ (l' : ℤ) → |m| ≤ (l' : ℤ) →
   (∫ β in (0 : ℝ)..Real.pi, smallD l m' m β * smallD l' m' m β * Real.sin β) =
     if l = l' then 2 / (2 * (l : ℝ) + 1) else 0 :=
-  Internal.WORTH.main
+  Internal.IntegralOrthogonality.main
 
 end SphereLib.Wigner

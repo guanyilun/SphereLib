@@ -1,5 +1,5 @@
 import Mathlib
-import SphereLib.Internal.lean_service.MCOUNT
+import SphereLib.Analysis.Internal.MomentsToCount
 
 /-!
 # From weighted moments to a count
@@ -24,6 +24,6 @@ theorem count_of_moments : ∀ (n : ℕ → ℕ → ℕ) (lam : ∀ L m : ℕ, F
   ∀ ε : ℝ, 0 < ε → ε < 1 / 2 → ∀ η > 0, ∀ᶠ L : ℕ in Filter.atTop, ∀ m : ℕ, P L m →
     |((Finset.univ.filter (fun i => ε < lam L m i ∧ lam L m i < 1 - ε)).card : ℝ) / s L
       - 2 * c * Real.log ((1 - ε) / ε)| ≤ η :=
-  SphereLib.Internal.lean_service.MCOUNT.main
+  SphereLib.Analysis.Internal.MomentsToCount.main
 
 end SphereLib.Analysis
