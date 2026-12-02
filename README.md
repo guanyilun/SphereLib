@@ -5,7 +5,8 @@ functions, and the concentration (Slepian) operator on a spherical cap.  Started
 
 The main theorem is the **plunge law for spherical caps** (`SphereLib.Slepian.capPlunge_law`): for band limit `L`, a
 polar cap of radius `0 < Θ < π` and `0 < ε < 1/2`, the number of eigenvalues of the concentration operator in
-`(ε, 1-ε)` satisfies `N / (L log L) → (2/π²) sin Θ log((1-ε)/ε)`.
+`(ε, 1-ε)` satisfies `N / (L log L) → (2/π²) sin Θ log((1-ε)/ε)`.  `SphereLib.Slepian.sphere_plunge_law` states the same law for the
+concentration operator itself: the Gram matrix `capGram` of all spherical harmonics of degree at most `L` over the cap.
 
 Every theorem here is checked by Lean; `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -32,6 +33,7 @@ Every theorem here is checked by Lean; `#print axioms` shows only `propext`, `Cl
 | `Analysis.KernelForms` | cyclic moments, Hilbert–Schmidt norms and form bounds of integral kernels |
 | `Slepian.CapKernel`, `BulkCountInputs` | the block kernel; the sinc model, its moments, and the two analytic inputs `CapComparison`, `ModelLaw` |
 | `Slepian.PlungeLaw` | **the plunge law for every cap** (`capPlunge_law`), its ingredients, and every spectral function `σ g(σ)` of `σ = λ(1-λ)` per bulk block (`spectral_block_law`) |
+| `Slepian.SphereOperator` | the spherical harmonics, the cap concentration operator `capGram`, and `sphere_plunge_law` |
 | `Slepian.Zones`, `SpinBlocks` | definitions for zones (bands between two caps) and for spin-weighted fields on a cap; their plunge laws are in progress |
 | `Slepian.Internal`, `Analysis.Internal`, `Wigner.Internal` | machine-found proofs behind the public statements, organized by topic; `PROVENANCE.md` maps each module to its origin |
 

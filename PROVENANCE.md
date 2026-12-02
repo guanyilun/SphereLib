@@ -175,6 +175,7 @@ or check the proofs.
 | `SphereLib.Slepian.Internal.SpectralBlockLaw.Proof` | SPECBLOCK | `SphereLib.Staging.lean_service.SPECBLOCK_whole` |
 | `SphereLib.Slepian.Internal.SpectrumInUnit` | H0 | `SphereLib.Staging.formalize_H0.H0` |
 | `SphereLib.Slepian.Internal.SpectrumInUnit.Defs` | H0 | `SphereLib.Staging.formalize_H0.H0Defs` |
+| `SphereLib.Slepian.Internal.SphereOperator.Proof` | SPHEREOP | `SphereLib.Staging.lean_service.SPHEREOP_whole` |
 | `SphereLib.Slepian.Internal.SpectrumInUnit.GramQuad` | H0 | `SphereLib.Staging.formalize_H0.H0_h0_gram_quad` |
 | `SphereLib.Slepian.Internal.SpectrumInUnit.Ibp` | H0 | `SphereLib.Staging.formalize_H0.H0_h0_ibp` |
 | `SphereLib.Slepian.Internal.SpectrumInUnit.ShiftedPolyOrthog` | H0 | `SphereLib.Staging.formalize_H0.H0_h0_shifted_poly_orthog` |
