@@ -27,3 +27,4 @@ import SphereLib.Slepian.SphereOperator
 import SphereLib.Slepian.GeneralVariance
 import SphereLib.Slepian.Zones
 import SphereLib.Slepian.SpinBlocks
+import SphereLib.Slepian.ZonePlungeLaw

@@ -35,7 +35,8 @@ Every theorem here is checked by Lean; `#print axioms` shows only `propext`, `Cl
 | `Slepian.PlungeLaw` | **the plunge law for every cap** (`capPlunge_law`), its ingredients, and every spectral function `σ g(σ)` of `σ = λ(1-λ)` per bulk block (`spectral_block_law`) |
 | `Slepian.SphereOperator` | the spherical harmonics, the cap concentration operator `capGram`, and `sphere_plunge_law` |
 | `Slepian.GeneralVariance` | towards general regions: the addition theorem for the harmonics (`addition_theorem`); `∫ K_L(t)² (1 - t) dt = (L+1)/(8π²)` (`kernel_moment`); the variance `tr(G - G²)` of the concentration operator of any measurable region as a crossing integral of the squared kernel (`variance_eq_crossing`); the cap variance law over the full harmonic basis, `tr(G - G²)/(L log L) → sin Θ/π²` (`cap_variance_law`); and the variance law `tr(G - G²)/(L log L) → c sin Θ/π²` for any region whose crossing functional is within `M ∫ g(t)(1-t) dt` of `c` times a cap's (`general_variance_law`).  That comparison is a hypothesis here, not proved for any class of regions |
-| `Slepian.Zones`, `SpinBlocks` | definitions for zones (bands between two caps) and for spin-weighted fields on a cap; their plunge laws are in progress |
+| `Slepian.Zones`, `SpinBlocks` | definitions for zones (bands between two caps) and for spin-weighted fields on a cap; the spin plunge law is in progress |
+| `Slepian.ZonePlungeLaw` | **the plunge law for every zone** `0 < Θ₁ < θ < Θ₂ < π` (`zonePlunge_law`): `N / (L log L) → (2/π²)(sin Θ₁ + sin Θ₂) log((1-ε)/ε)`, the two boundary circles adding |
 | `Slepian.Internal`, `Analysis.Internal`, `Wigner.Internal` | machine-found proofs behind the public statements, organized by topic; `PROVENANCE.md` maps each module to its origin |
 
 ## Build
