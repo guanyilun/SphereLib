@@ -24,5 +24,6 @@ import SphereLib.Wigner.SmallDLegendre
 import SphereLib.Slepian.BulkCountInputs
 import SphereLib.Slepian.PlungeLaw
 import SphereLib.Slepian.SphereOperator
+import SphereLib.Slepian.GeneralVariance
 import SphereLib.Slepian.Zones
 import SphereLib.Slepian.SpinBlocks

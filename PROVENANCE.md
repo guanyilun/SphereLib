@@ -1,7 +1,7 @@
 # Provenance of the machine-found proofs
 
 The modules under `*/Internal/` were found by a team of language-model agents working from statements and
-blueprints written by an orchestrator (2026-11-30 to 2026-12-01), each checked by Lean and re-checked
+blueprints written by an orchestrator (2026-11-30 to 2026-12-03), each checked by Lean and re-checked
 independently.  This table maps each module to the node of the proof graph that produced it and to the module
 name under which it was first staged, so that the agents' records can be found.  Nothing here is needed to read
 or check the proofs.
@@ -176,6 +176,11 @@ or check the proofs.
 | `SphereLib.Slepian.Internal.SpectrumInUnit` | H0 | `SphereLib.Staging.formalize_H0.H0` |
 | `SphereLib.Slepian.Internal.SpectrumInUnit.Defs` | H0 | `SphereLib.Staging.formalize_H0.H0Defs` |
 | `SphereLib.Slepian.Internal.SphereOperator.Proof` | SPHEREOP | `SphereLib.Staging.lean_service.SPHEREOP_whole` |
+| `SphereLib.Slepian.Internal.AdditionTheorem.Proof` | ADDITION | `SphereLib.Staging.lean_service.ADDITION_whole` |
+| `SphereLib.Slepian.Internal.CapVariance.Proof` | CAPVAR | `SphereLib.Staging.lean_service.CAPVAR_whole` |
+| `SphereLib.Slepian.Internal.GeneralVariance.Proof` | GENVAR | `SphereLib.Staging.lean_service.GENVAR_whole` |
+| `SphereLib.Slepian.Internal.KernelMoment.Proof` | MOMID | `SphereLib.Staging.lean_service.MOMID_whole` |
+| `SphereLib.Slepian.Internal.VarianceAsCrossing.Proof` | PATCHGRAM | `SphereLib.Staging.lean_service.PATCHGRAM_whole` |
 | `SphereLib.Slepian.Internal.SpectrumInUnit.GramQuad` | H0 | `SphereLib.Staging.formalize_H0.H0_h0_gram_quad` |
 | `SphereLib.Slepian.Internal.SpectrumInUnit.Ibp` | H0 | `SphereLib.Staging.formalize_H0.H0_h0_ibp` |
 | `SphereLib.Slepian.Internal.SpectrumInUnit.ShiftedPolyOrthog` | H0 | `SphereLib.Staging.formalize_H0.H0_h0_shifted_poly_orthog` |
