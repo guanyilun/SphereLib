@@ -195,6 +195,14 @@ or check the proofs.
 | `SphereLib.Slepian.Internal.Zones.TotalMoments` | ZTOTMOM | `SphereLib.Staging.lean_service.ZTOTMOM` |
 | `SphereLib.Slepian.Internal.Zones.PlungeLaw.Proof` | ZLAWG | `SphereLib.Staging.lean_service.ZLAWG_whole` |
 | `SphereLib.Slepian.Internal.Zones.PlungeLaw` | ZLAWG | `SphereLib.Staging.lean_service.ZLAWG` |
+| `SphereLib.Slepian.Internal.SpinBlocks.SpinZero.Proof` | SPIN0 | `SphereLib.Staging.lean_service.SPIN0_whole` |
+| `SphereLib.Slepian.Internal.SpinBlocks.SmallCap.Proof` | SMALLCAP | `SphereLib.Staging.lean_service.SMALLCAP_whole` |
+| `SphereLib.Slepian.Internal.SpinBlocks.ConditionalLaw.Proof` | SPINLAWC | `SphereLib.Staging.lean_service.SPINLAWC_whole` |
+| `SphereLib.Slepian.Internal.SpinBlocks.ConditionalLaw` | SPINLAWC | `SphereLib.Staging.lean_service.SPINLAWC` |
+| `SphereLib.Slepian.Internal.SpinBlocks.Interlacing.Proof` | SPININTER | `SphereLib.Staging.lean_service.SPININTER_whole` |
+| `SphereLib.Slepian.Internal.SpinBlocks.Interlacing` | SPININTER | `SphereLib.Staging.lean_service.SPININTER` |
+| `SphereLib.Slepian.Internal.SpinBlocks.PlungeLaw.Proof` | SPINLAW2 | `SphereLib.Staging.lean_service.SPINLAW2_whole` (not staged: the service worker's proof file, judged by the orchestrator) |
+| `SphereLib.Slepian.Internal.SpinBlocks.PlungeLaw` | SPINLAW2 | `SphereLib.Staging.lean_service.SPINLAW2` (not staged: the service worker's proof file, judged by the orchestrator) |
 | `SphereLib.Slepian.Internal.KernelMoment.Proof` | MOMID | `SphereLib.Staging.lean_service.MOMID_whole` |
 | `SphereLib.Slepian.Internal.VarianceAsCrossing.Proof` | PATCHGRAM | `SphereLib.Staging.lean_service.PATCHGRAM_whole` |
 | `SphereLib.Slepian.Internal.SpectrumInUnit.GramQuad` | H0 | `SphereLib.Staging.formalize_H0.H0_h0_gram_quad` |
