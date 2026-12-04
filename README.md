@@ -38,6 +38,10 @@ Every theorem here is checked by Lean; `#print axioms` shows only `propext`, `Cl
 | `Slepian.Zones`, `SpinBlocks` | definitions for zones (bands between two caps) and for spin-weighted fields on a cap |
 | `Slepian.ZonePlungeLaw` | **the plunge law for every zone** `0 < Θ₁ < θ < Θ₂ < π` (`zonePlunge_law`): `N / (L log L) → (2/π²)(sin Θ₁ + sin Θ₂) log((1-ε)/ε)`, the two boundary circles adding |
 | `Slepian.SpinPlungeLaw` | **the plunge law for spin-`s` fields on every cap** `0 < Θ < π` (`spinPlunge_law`): `N / (L log L) → (2/π²) sin Θ log((1-ε)/ε)` for every `s`, the scalar law; neighbouring spins interlace block by block, so their counts differ by `O(L)` |
+| `Slepian.RegionShells`, `RegionCells` | definitions for general regions: region Gram matrices and their moments, degree multipliers and dyadic shell weights, the crossing bound `crossingBound Ω P` and the cell condition `cellCondition`, the two geometric hypotheses of the general plunge law |
+| `Slepian.CrossingBounds` | the crossing bound with the perimeter as `P`: for every cap `0 < Θ < π` with `P = 2π sin Θ` (`cap_crossingBound`), and for every simple spherical polygon with `P` the sum of its edge lengths (`polygon_crossingBound`) |
+| `Slepian.SeparatedCaps` | for finitely many caps at pairwise distance at least `δ`, `0 < δ < π`, every moment `tr((G - G²)ⁿ)` of the union is the sum of the caps' moments up to `o(L log L)` (`separatedCaps_moment_add`) |
+| `Analysis.IntervalPlungeLaw` | **the plunge law for `p` disjoint intervals** (`intervalPlunge_law`): the discrete sinc kernel restricted to the integers of `p` intervals of length proportional to `N` has `(2p/π²) log((1-ε)/ε) log N + o(log N)` eigenvalues in `(ε, 1-ε)`, half a Landau–Widom logarithm per edge |
 | `Slepian.Internal`, `Analysis.Internal`, `Wigner.Internal` | machine-found proofs behind the public statements, organized by topic; `PROVENANCE.md` maps each module to its origin |
 
 ## Build

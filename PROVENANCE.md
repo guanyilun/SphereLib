@@ -299,6 +299,16 @@ or check the proofs.
 | `SphereLib.Wigner.Internal.Recursion.Proof` | WD | `SphereLib.Wigner.Internal.WD_recursion_whole` |
 | `SphereLib.Wigner.Internal.Unitarity.Proof` | WD | `SphereLib.Wigner.Internal.WD_unitary_whole` |
 
+## Proofs kept as staged (SphereLib.Internal.Service)
+
+The proofs behind `Analysis.IntervalPlungeLaw`, `Slepian.SeparatedCaps` and `Slepian.CrossingBounds` (published
+2026-12-04) are kept as the formalization service staged them, not reorganized by topic: 334 modules under
+`SphereLib.Internal.Service`, where `SphereLib.Internal.Service.<job>.<X>` is a copy of the staged module
+`SphereLib.Staging.<job>.<X>` (job `lean_service`, and `formalize_H0` for the spectrum-in-`[0,1]` steps), and `<X>` is
+the node of the proof graph (`<node>_whole` a node proved whole, `<node>_<leaf>` a leaf of the node's blueprint,
+`<node>Defs` its definitions).  `SphereLib.Internal.Service.Base` imports the library as these proofs were checked
+against.  Some of these modules duplicate results also curated by topic above; the two copies are independent.
+
 ## Prefixes inside the proofs
 
 Lemma and definition names inside a proof carry a short prefix naming the step they belong to.  They are local to
