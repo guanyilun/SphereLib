@@ -308,6 +308,7 @@ import SphereLib.Slepian.Internal.Zones.Spectrum.Proof
 import SphereLib.Slepian.Internal.Zones.TotalMoments
 import SphereLib.Slepian.Internal.Zones.TotalMoments.Proof
 import SphereLib.Slepian.RegionCells
+import SphereLib.Slepian.RegionPlungeLaw
 import SphereLib.Slepian.SeparatedCaps
 import SphereLib.Wigner.Internal.AssocLegendreLink
 import SphereLib.Wigner.Internal.AssocLegendreLink.Proof
