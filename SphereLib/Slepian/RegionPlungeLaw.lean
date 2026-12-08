@@ -4,6 +4,8 @@ import SphereLib.Internal.Service.lean_service.SHELLTRANS3
 import SphereLib.Internal.Service.lean_service.POLYLAW2
 import SphereLib.Internal.Service.lean_service.SEPCAPSLAW
 import SphereLib.Internal.Service.lean_service.CAPHOLESLAW
+import SphereLib.Internal.Service.lean_service.PGLAW
+import SphereLib.Internal.Service.lean_service.C2LAW2
 
 /-!
 # The plunge law for regions on the sphere
@@ -24,9 +26,11 @@ the region with a hemisphere, scaling by the ratio `P/(2π)`; the plunge law the
 these moments.
 
 The concrete laws below cover convex geodesic polygons with strictly turning vertices in an
-open hemisphere, single caps, finite nonempty unions of positively separated caps, and caps
-with positively separated holes strictly inside. There is not yet a concrete corollary here for
-simple non-convex polygons or for general `C²` domains.
+open hemisphere, single caps, finite nonempty unions of positively separated caps, caps
+with positively separated holes strictly inside, simple (possibly non-convex) geodesic
+polygons, and regions `{f ≥ 0}` cut out by a `C²` function whose zero set is crossed
+transversally. In the last case `P` is the length of the boundary curve, given as the limit
+of the smoothed coarea integral of the tangential gradient of `f` over its zero set.
 -/
 
 open Matrix
@@ -120,5 +124,53 @@ theorem singleCapPlunge_law :
   intro c Θ hc hΘ hΘπ
   simpa using separatedCapsPlunge_law 1 (fun _ => c) (fun _ => Θ) (by decide)
     (fun _ => hc) (fun _ => ⟨hΘ, hΘπ⟩) (fun i j hij => (hij (Subsingleton.elim i j)).elim)
+
+/-- For a simple geodesic polygon, possibly non-convex, the plunge law uses the sum of the
+geodesic edge lengths. The edges are the cones over consecutive vertices; non-adjacent
+edges meet only at the origin and adjacent edges only along their shared vertex. The region
+is the set of points whose great-circle path toward a marker `q` (off every edge's plane)
+crosses an odd number of edges, so it is the polygon's inside or its outside; the two have
+the same plunge count. -/
+theorem simplePolygonPlunge_law :
+    ∀ (n : ℕ) (v : Fin (n + 3) → Fin 3 → ℝ) (q : Fin 3 → ℝ),
+  let nx : Fin (n + 3) → Fin (n + 3) := finRotate (n + 3)
+  let cone : Fin (n + 3) → Set (Fin 3 → ℝ) := fun i => {x | ∃ s t : ℝ, 0 ≤ s ∧ 0 ≤ t ∧ x = s • v i + t • v (nx i)}
+  (∀ i, v i ⬝ᵥ v i = 1) → (∀ i, -1 < v i ⬝ᵥ v (nx i) ∧ v i ⬝ᵥ v (nx i) < 1) →
+  (∀ i j, i ≠ j → j ≠ nx i → i ≠ nx j → cone i ∩ cone j = {0}) →
+  (∀ i, cone i ∩ cone (nx i) = {x | ∃ s : ℝ, 0 ≤ s ∧ x = s • v (nx i)}) →
+  (∀ i, Matrix.det ![q, v i, v (nx i)] ≠ 0) →
+  let crosses : (Fin 3 → ℝ) → Fin (n + 3) → Prop := fun x i =>
+    ∃ a b c : ℝ, 0 < a ∧ 0 < b ∧ 0 < c ∧ x = a • (-q) + b • v i + c • v (nx i)
+  let Ω : Set (ℝ × ℝ) := {p | Odd (Nat.card {i // crosses (SphereLib.Slepian.toSphere p.1 p.2) i})}
+  let P : ℝ := ∑ i, Real.arccos (v i ⬝ᵥ v (nx i))
+  ∀ hH : ∀ L : ℕ, (SphereLib.Slepian.regionGram Ω L).IsHermitian, ∀ ε : ℝ, 0 < ε → ε < 1 / 2 →
+  Filter.Tendsto
+    (fun L : ℕ => ((Finset.univ.filter (fun i => ε < (hH L).eigenvalues i ∧ (hH L).eigenvalues i < 1 - ε)).card : ℝ) /
+      (L * Real.log L))
+    Filter.atTop (nhds (P / Real.pi ^ 3 * Real.log ((1 - ε) / ε))) :=
+  SphereLib.Internal.Service.lean_service.PGLAW.main
+
+/-- For a region `{f ≥ 0}` with `f` of class `C²`, first and second derivatives bounded on
+the sphere and a tangential derivative at least `l > 0` on the zero set, the plunge law
+uses the boundary length `P`, given as the limit of the smoothed coarea integral. -/
+theorem c2DomainPlunge_law :
+    ∀ (f : (Fin 3 → ℝ) → ℝ) (A B l P : ℝ), ContDiff ℝ 2 f → 0 < l → 0 < P →
+  (∀ x : Fin 3 → ℝ, x ⬝ᵥ x = 1 → ∀ v w : Fin 3 → ℝ, v ⬝ᵥ v = 1 → w ⬝ᵥ w = 1 →
+    |fderiv ℝ f x v| ≤ B ∧ |iteratedFDeriv ℝ 2 f x ![v, w]| ≤ A) →
+  (∀ x : Fin 3 → ℝ, x ⬝ᵥ x = 1 → f x = 0 → ∃ v : Fin 3 → ℝ, v ⬝ᵥ v = 1 ∧ v ⬝ᵥ x = 0 ∧ l ≤ fderiv ℝ f x v) →
+  let sg : (Fin 3 → ℝ) → ℝ := fun x =>
+    Real.sqrt (∑ i, (fderiv ℝ f x (Pi.single i 1)) ^ 2 - (fderiv ℝ f x x) ^ 2)
+  Filter.Tendsto
+    (fun ε : ℝ => ∫ θ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+      deriv Real.smoothTransition (f (SphereLib.Slepian.toSphere θ φ) / ε + 1 / 2) / ε *
+        sg (SphereLib.Slepian.toSphere θ φ) * Real.sin θ)
+    (nhdsWithin 0 (Set.Ioi 0)) (nhds P) →
+  let Ω : Set (ℝ × ℝ) := {p | 0 ≤ f (SphereLib.Slepian.toSphere p.1 p.2)}
+  ∀ hH : ∀ L : ℕ, (SphereLib.Slepian.regionGram Ω L).IsHermitian, ∀ ε : ℝ, 0 < ε → ε < 1 / 2 →
+  Filter.Tendsto
+    (fun L : ℕ => ((Finset.univ.filter (fun i => ε < (hH L).eigenvalues i ∧ (hH L).eigenvalues i < 1 - ε)).card : ℝ) /
+      (L * Real.log L))
+    Filter.atTop (nhds (P / Real.pi ^ 3 * Real.log ((1 - ε) / ε))) :=
+  SphereLib.Internal.Service.lean_service.C2LAW2.main
 
 end SphereLib.Slepian
