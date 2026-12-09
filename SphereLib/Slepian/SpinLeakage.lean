@@ -1,6 +1,6 @@
 import Mathlib
 import SphereLib.Slepian.SpinBlocks
-import SphereLib.Internal.Service.lean_service.EBRANK
+import SphereLib.Internal.Spin.EBRANK
 
 /-!
 # E/B leakage on a cap has bounded rank
@@ -21,6 +21,6 @@ theorem spinBlock_EB_rank :
         (finCongr (by simp [SphereLib.Slepian.spinStart] : L + 1 - SphereLib.Slepian.spinStart s (-m) = L + 1 - SphereLib.Slepian.spinStart s m))
         (finCongr (by simp [SphereLib.Slepian.spinStart] : L + 1 - SphereLib.Slepian.spinStart s (-m) = L + 1 - SphereLib.Slepian.spinStart s m))
         (SphereLib.Slepian.spinBlock s Θ L (-m))).rank ≤ s :=
-  SphereLib.Internal.Service.lean_service.EBRANK.main
+  SphereLib.Internal.Spin.EBRANK.main
 
 end SphereLib.Slepian

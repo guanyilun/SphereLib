@@ -299,15 +299,20 @@ or check the proofs.
 | `SphereLib.Wigner.Internal.Recursion.Proof` | WD | `SphereLib.Wigner.Internal.WD_recursion_whole` |
 | `SphereLib.Wigner.Internal.Unitarity.Proof` | WD | `SphereLib.Wigner.Internal.WD_unitary_whole` |
 
-## Proofs kept as staged (SphereLib.Internal.Service)
+## Proofs copied whole from staging (topic folders)
 
-The proofs behind `Analysis.IntervalPlungeLaw`, `Slepian.SeparatedCaps` and `Slepian.CrossingBounds` (published
-2026-12-04) are kept as the formalization service staged them, not reorganized by topic: 334 modules under
-`SphereLib.Internal.Service`, where `SphereLib.Internal.Service.<job>.<X>` is a copy of the staged module
-`SphereLib.Staging.<job>.<X>` (job `lean_service`, and `formalize_H0` for the spectrum-in-`[0,1]` steps), and `<X>` is
-the node of the proof graph (`<node>_whole` a node proved whole, `<node>_<leaf>` a leaf of the node's blueprint,
-`<node>Defs` its definitions).  `SphereLib.Internal.Service.Base` imports the library as these proofs were checked
-against.  Some of these modules duplicate results also curated by topic above; the two copies are independent.
+The proofs behind the plunge-law modules (`Analysis.IntervalPlungeLaw`, `Slepian.SeparatedCaps`,
+`Slepian.CrossingBounds`, `Slepian.RegionPlungeLaw`, `Slepian.CapSpectralFunctions`, `Slepian.CapEntropy`,
+`Slepian.SpinInterlacing`, `Slepian.SpinLeakage`) are copies of the modules the formalization service staged, grouped
+by topic under `SphereLib/Internal/<Topic>/` (`CapLaw`, `CapMoments`, `Crossing`, `Region`, `Interval`, `Spin`,
+`Spectral`, `Foundations`).  `SphereLib.Internal.<Topic>.<X>` is a copy of the staged module
+`SphereLib.Staging.<job>.<X>` (job `lean_service`, and `formalize_H0` for the spectrum-in-`[0,1]` steps), with the
+module prefix in its name and namespace replaced; `<X>` is the node of the proof graph (`<node>_whole` a node proved
+whole, `<node>_<leaf>` a leaf of the node's blueprint, `<node>Defs` its definitions).  The topic is the set of public
+modules that use the node.  Until this commit these modules lived under `SphereLib.Internal.Service.<job>.<X>`;
+`module_renames.json` maps the old module names to the new ones.  `SphereLib.Internal.Foundations.Base` imports the
+library as these proofs were checked against.  Some of these modules duplicate results also curated by topic above;
+the two copies are independent.
 
 ## Prefixes inside the proofs
 

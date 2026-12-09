@@ -1,5 +1,5 @@
 import Mathlib
-import SphereLib.Internal.Service.lean_service.GAPLAW
+import SphereLib.Internal.Interval.GAPLAW
 
 /-!
 # The plunge law for a union of intervals
@@ -26,6 +26,6 @@ theorem intervalPlunge_law :
     let A : Matrix S S ℝ := fun x y => k ((x : ℤ) - (y : ℤ))
     (((A.charpoly.roots.filter (fun x => ε < x ∧ x < 1 - ε)).card : ℝ) / Real.log N))
       Filter.atTop (nhds (2 * p / Real.pi ^ 2 * Real.log ((1 - ε) / ε))) :=
-  SphereLib.Internal.Service.lean_service.GAPLAW.main
+  SphereLib.Internal.Interval.GAPLAW.main
 
 end SphereLib.Analysis

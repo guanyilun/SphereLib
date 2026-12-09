@@ -2,8 +2,8 @@ import Mathlib
 import SphereLib.Slepian.CapBlocks
 import SphereLib.Slepian.CapPlungeLaw
 import SphereLib.Slepian.CapPlungeLawAnalytic
-import SphereLib.Internal.Service.lean_service.SPECLAW
-import SphereLib.Internal.Service.lean_service.CUMUL4
+import SphereLib.Internal.Spectral.SPECLAW
+import SphereLib.Internal.Spectral.CUMUL4
 
 /-!
 # Spectral functions of a cap
@@ -31,7 +31,7 @@ theorem capSpectral_law :
     let blockSum : ℕ → ℕ → ℝ := fun L m => ∑ i ∈ Finset.range (L + 1 - m), σ L m i * g (σ L m i)
     Filter.Tendsto (fun L : ℕ => (blockSum L 0 + 2 * ∑ m ∈ Finset.Icc 1 L, blockSum L m) / (L * Real.log L))
       Filter.atTop (nhds (Real.sin Θ / Real.pi ^ 2 * ∫ t in (0 : ℝ)..1, g (t * (1 - t)))) :=
-  SphereLib.Internal.Service.lean_service.SPECLAW.main
+  SphereLib.Internal.Spectral.SPECLAW.main
 
 /-- **The fourth cumulant of the cap count is small**: `Σ σ(1 - 6σ) / (L log L) → 0` for `0 < Θ ≤ π/2`. -/
 theorem capCount_cumulant4 :
@@ -43,6 +43,6 @@ theorem capCount_cumulant4 :
     else 0
   let κ₄ : ℕ → ℕ → ℝ := fun L m => ∑ i ∈ Finset.range (L + 1 - m), (σ L m i - 6 * σ L m i ^ 2)
   Filter.Tendsto (fun L : ℕ => (κ₄ L 0 + 2 * ∑ m ∈ Finset.Icc 1 L, κ₄ L m) / (L * Real.log L)) Filter.atTop (nhds 0) :=
-  SphereLib.Internal.Service.lean_service.CUMUL4.main
+  SphereLib.Internal.Spectral.CUMUL4.main
 
 end SphereLib.Slepian

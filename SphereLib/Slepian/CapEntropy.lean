@@ -1,7 +1,7 @@
 import Mathlib
 import SphereLib.Slepian.CapPlungeLaw
 import SphereLib.Slepian.CapPlungeLawAnalytic
-import SphereLib.Internal.Service.lean_service.RENYI2
+import SphereLib.Internal.Spectral.RENYI2
 
 /-!
 # The Rényi-2 entropy of a cap
@@ -25,6 +25,6 @@ theorem capRenyi2_law :
         (1 - (SphereLib.Slepian.capBlock_isHermitian Θ L m).eigenvalues i) ^ 2)
     Filter.Tendsto (fun L : ℕ => (blockRenyi L 0 + 2 * ∑ m ∈ Finset.Icc 1 L, blockRenyi L m) / (L * Real.log L))
       Filter.atTop (nhds (Real.sin Θ / 4)) :=
-  SphereLib.Internal.Service.lean_service.RENYI2.main
+  SphereLib.Internal.Spectral.RENYI2.main
 
 end SphereLib.Slepian

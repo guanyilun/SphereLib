@@ -5,9 +5,9 @@ import SphereLib.Wigner.SmallD
 import SphereLib.Wigner.SmallDGenerating
 import SphereLib.Wigner.SmallDOrthogonality
 import SphereLib.Wigner.SmallDSymmetry
-import SphereLib.Internal.Service.lean_service.FROB
-import SphereLib.Internal.Service.lean_service.NOCROSS
-import SphereLib.Internal.Service.lean_service.INTERLACEB
+import SphereLib.Internal.Spin.FROB
+import SphereLib.Internal.Spin.NOCROSS
+import SphereLib.Internal.Spin.INTERLACEB
 
 /-!
 # Spin blocks of neighbouring spin weights interlace
@@ -41,7 +41,7 @@ theorem spinCommuting_boundary_ne_zero :
       ((if k = n then diag n else if k = n + 1 then off n else if n = k + 1 then off k else 0 : ℝ) : ℂ)
   J.mulVec v = χ • v →
   (∑ i, v i * (SphereLib.Slepian.spinFun s m (SphereLib.Slepian.spinStart s m + i) Θ : ℂ)) ≠ 0 :=
-  SphereLib.Internal.Service.lean_service.FROB.main
+  SphereLib.Internal.Spin.FROB.main
 
 /-- The blocks of spin weights `s` and `s - 1` (same `Θ`, `L`, `m`) have no common eigenvalue. -/
 theorem spinBlocks_no_common_eigenvalue :
@@ -51,7 +51,7 @@ theorem spinBlocks_no_common_eigenvalue :
   1 ≤ s → 0 < Θ → Θ < Real.pi → v ≠ 0 → w ≠ 0 →
   (SphereLib.Slepian.spinBlock s Θ L m).mulVec v = μ • v →
   (SphereLib.Slepian.spinBlock (s - 1) Θ L m).mulVec w = μ • w → False :=
-  SphereLib.Internal.Service.lean_service.NOCROSS.main
+  SphereLib.Internal.Spin.NOCROSS.main
 
 /-- If the eigenvalue counts above every threshold of spins `s` and `s - 1` differ by at most one at one cap angle,
 they do so at every cap angle. -/
@@ -61,6 +61,6 @@ theorem spinBlocks_interlace_of_one_angle :
     ((Finset.univ.filter (fun i => x < (SphereLib.Slepian.spinBlock_isHermitian k Θ L m).eigenvalues i)).card : ℤ)
   (∃ Θ₀ : ℝ, 0 < Θ₀ ∧ Θ₀ < Real.pi ∧ ∀ x : ℝ, |N s Θ₀ x - N (s - 1) Θ₀ x| ≤ 1) →
   ∀ Θ : ℝ, 0 < Θ → Θ < Real.pi → ∀ x : ℝ, |N s Θ x - N (s - 1) Θ x| ≤ 1 :=
-  SphereLib.Internal.Service.lean_service.INTERLACEB.main
+  SphereLib.Internal.Spin.INTERLACEB.main
 
 end SphereLib.Slepian

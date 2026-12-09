@@ -1,5 +1,5 @@
 import Mathlib
-import SphereLib.Internal.Service.lean_service.CAPSLAW3
+import SphereLib.Internal.CapMoments.CAPSLAW3
 
 /-!
 # Separated caps add
@@ -36,6 +36,6 @@ theorem separatedCaps_moment_add :
     Filter.Tendsto
       (fun L : ℕ => (T L n (⋃ i, cap i) - ∑ i, T L n {p | p.1 ≤ Θ i}) / (L * Real.log L))
       Filter.atTop (nhds 0) :=
-  SphereLib.Internal.Service.lean_service.CAPSLAW3.main
+  SphereLib.Internal.CapMoments.CAPSLAW3.main
 
 end SphereLib.Slepian

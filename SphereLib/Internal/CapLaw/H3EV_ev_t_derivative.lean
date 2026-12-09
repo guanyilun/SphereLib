@@ -1,0 +1,72 @@
+import Mathlib
+import SphereLib.Internal.Foundations.Base
+import SphereLib.Internal.CapLaw.T3Defs
+import SphereLib.Internal.CapLaw.H3EVDefs
+open SphereLib.Internal.CapLaw.T3Defs
+open SphereLib.Internal.CapLaw.H3EVDefs
+
+/-! leaf H3EV_ev_t_derivative of blueprint H3EV -/
+
+namespace SphereLib.Internal.CapLaw.H3EV_ev_t_derivative
+
+lemma h3ev_assoc_differentiable_at_zero (l m : ℕ) :
+    DifferentiableAt ℝ (SphereLib.Slepian.assocLegendreN l m) 0 := by
+  have hbase : 1 - (0 : ℝ) ^ 2 ≠ 0 := by norm_num
+  have hpow : DifferentiableAt ℝ (fun x : ℝ => (1 - x ^ 2) ^ ((m : ℝ) / 2)) 0 := by
+    have hbaseD : DifferentiableAt ℝ (fun x : ℝ => 1 - x ^ 2) 0 := by fun_prop
+    have h :=
+      (Real.differentiableAt_rpow_const_of_ne ((m : ℝ) / 2) hbase).comp 0 hbaseD
+    convert h using 1 <;> funext x <;> rfl
+  have hpoly : DifferentiableAt ℝ
+      (fun x : ℝ => (Polynomial.derivative^[m]
+        (SphereLib.Slepian.legendrePoly l)).eval x) 0 := by
+    fun_prop
+  have hconst : DifferentiableAt ℝ (fun _ : ℝ =>
+      Real.sqrt ((2 * (l : ℝ) + 1) / 2 * ((l - m).factorial : ℝ) /
+        ((l + m).factorial : ℝ))) 0 := differentiableAt_const _
+  unfold SphereLib.Slepian.assocLegendreN
+  exact (hconst.mul hpow).mul hpoly
+
+theorem main : ∀ l m : ℕ, m ≤ l →
+    SphereLib.Internal.CapLaw.T3Defs.t3u l m (Real.pi / 2) =
+      SphereLib.Slepian.assocLegendreN l m 0 ∧
+    deriv (SphereLib.Internal.CapLaw.T3Defs.t3u l m) (Real.pi / 2) =
+      -deriv (SphereLib.Slepian.assocLegendreN l m) 0 := by
+  intro l m hml
+  have hsin : Real.sin (Real.pi / 2) ≠ 0 := by
+    norm_num [Real.sin_pi_div_two]
+  have hcos : Real.cos (Real.pi / 2) = 0 := by
+    norm_num [Real.cos_pi_div_two]
+  have hassoccomp : DifferentiableAt ℝ (SphereLib.Slepian.assocLegendreN l m)
+      (Real.cos (Real.pi / 2)) := by
+    simpa [hcos] using h3ev_assoc_differentiable_at_zero l m
+  have hrootdiff : DifferentiableAt ℝ
+      (fun z : ℝ => Real.sqrt (Real.sin z)) (Real.pi / 2) :=
+    (Real.differentiableAt_sin).sqrt hsin
+  have hcompdiff : DifferentiableAt ℝ
+      (fun z : ℝ => SphereLib.Slepian.assocLegendreN l m (Real.cos z))
+      (Real.pi / 2) :=
+    hassoccomp.comp (Real.pi / 2) Real.differentiableAt_cos
+  have hrootderiv : deriv (fun z : ℝ => Real.sqrt (Real.sin z))
+      (Real.pi / 2) = 0 := by
+    rw [deriv_sqrt Real.differentiableAt_sin hsin]
+    simp
+  have hcompderiv :
+      deriv (fun z : ℝ => SphereLib.Slepian.assocLegendreN l m (Real.cos z))
+          (Real.pi / 2) = -deriv (SphereLib.Slepian.assocLegendreN l m) 0 := by
+    change deriv ((SphereLib.Slepian.assocLegendreN l m) ∘ Real.cos)
+      (Real.pi / 2) = _
+    rw [deriv_comp (Real.pi / 2) hassoccomp Real.differentiableAt_cos]
+    rw [Real.cos_pi_div_two, Real.deriv_cos, Real.sin_pi_div_two]
+    ring
+  constructor
+  · simp [SphereLib.Internal.CapLaw.T3Defs.t3u,
+      Real.sin_pi_div_two, Real.cos_pi_div_two]
+  · change deriv ((fun z : ℝ => Real.sqrt (Real.sin z)) *
+        (fun z : ℝ => SphereLib.Slepian.assocLegendreN l m (Real.cos z)))
+        (Real.pi / 2) = _
+    rw [deriv_mul hrootdiff hcompdiff, hrootderiv, hcompderiv]
+    simp [Real.sin_pi_div_two, Real.cos_pi_div_two]
+
+
+end SphereLib.Internal.CapLaw.H3EV_ev_t_derivative
