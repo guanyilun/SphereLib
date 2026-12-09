@@ -73,6 +73,7 @@ import SphereLib.Analysis.IntervalPlungeLaw
 import SphereLib.Analysis.KernelForms
 import SphereLib.Slepian.CapEntropy
 import SphereLib.Slepian.CapKernel
+import SphereLib.Slepian.CapSpectralFunctions
 import SphereLib.Slepian.CrossingBounds
 import SphereLib.Slepian.Internal.AdditionTheorem.Proof
 import SphereLib.Slepian.Internal.AllCaps
@@ -312,6 +313,7 @@ import SphereLib.Slepian.RegionCells
 import SphereLib.Slepian.RegionPlungeLaw
 import SphereLib.Slepian.SeparatedCaps
 import SphereLib.Slepian.SpinInterlacing
+import SphereLib.Slepian.SpinLeakage
 import SphereLib.Wigner.Internal.AssocLegendreLink
 import SphereLib.Wigner.Internal.AssocLegendreLink.Proof
 import SphereLib.Wigner.Internal.Generating.Match
