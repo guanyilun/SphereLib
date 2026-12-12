@@ -1,7 +1,7 @@
 import Mathlib
 import SphereLib.Slepian.RegionShells
-import SphereLib.Internal.Crossing.CAPCROSS
-import SphereLib.Internal.Crossing.PGCROSS2
+import SphereLib.Internal.Crossing.CapCrossingBound
+import SphereLib.Internal.Crossing.PolygonEdgeCrossingBound
 
 /-!
 # The crossing bound for caps and spherical polygons
@@ -22,7 +22,7 @@ open Matrix
 theorem cap_crossingBound :
   ∀ Θ : ℝ, 0 < Θ → Θ < Real.pi →
     SphereLib.Slepian.crossingBound {p : ℝ × ℝ | Real.cos Θ ≤ Real.cos p.1} (2 * Real.pi * Real.sin Θ) :=
-  SphereLib.Internal.Crossing.CAPCROSS.main
+  SphereLib.Internal.Crossing.CapCrossingBound.main
 
 /-- **The crossing bound for every simple spherical polygon**, with the sum of its edge lengths as perimeter. -/
 theorem polygon_crossingBound :
@@ -38,6 +38,6 @@ theorem polygon_crossingBound :
     let Ω : Set (ℝ × ℝ) := {p | Odd (Nat.card {i // crosses (SphereLib.Slepian.toSphere p.1 p.2) i})}
     let P : ℝ := ∑ i, Real.arccos (v i ⬝ᵥ v (nx i))
     SphereLib.Slepian.crossingBound Ω P :=
-  SphereLib.Internal.Crossing.PGCROSS2.main
+  SphereLib.Internal.Crossing.PolygonEdgeCrossingBound.main
 
 end SphereLib.Slepian

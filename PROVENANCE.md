@@ -307,10 +307,12 @@ The proofs behind the plunge-law modules (`Analysis.IntervalPlungeLaw`, `Slepian
 by topic under `SphereLib/Internal/<Topic>/` (`CapLaw`, `CapMoments`, `Crossing`, `Region`, `Interval`, `Spin`,
 `Spectral`, `Foundations`).  `SphereLib.Internal.<Topic>.<X>` is a copy of the staged module
 `SphereLib.Staging.<job>.<X>` (job `lean_service`, and `formalize_H0` for the spectrum-in-`[0,1]` steps), with the
-module prefix in its name and namespace replaced; `<X>` is the node of the proof graph (`<node>_whole` a node proved
-whole, `<node>_<leaf>` a leaf of the node's blueprint, `<node>Defs` its definitions).  The topic is the set of public
-modules that use the node.  Until this commit these modules lived under `SphereLib.Internal.Service.<job>.<X>`;
-`module_renames.json` maps the old module names to the new ones.  `SphereLib.Internal.Foundations.Base` imports the
+module prefix in its name and namespace replaced; `<X>` was first the node of the proof graph (`<node>_whole` a node
+proved whole, `<node>_<leaf>` a leaf of the node's blueprint, `<node>Defs` its definitions).  The topic is the set of
+public modules that use the node.  These modules first lived under `SphereLib.Internal.Service.<job>.<X>`; on
+2026-12-12 they received descriptive names (`<Topic>.<Result>` for a node, `<Topic>.<Result>.<Step>` for its leaves,
+`<Topic>.<Result>.Defs` for its definitions).  `module_renames.json` maps every earlier module name, of either
+scheme, to the current one.  `SphereLib.Internal.Foundations.LibraryPrelude` imports the
 library as these proofs were checked against.  Some of these modules duplicate results also curated by topic above;
 the two copies are independent.
 

@@ -1,11 +1,11 @@
 import Mathlib
-import SphereLib.Internal.Region.SHELLLAW3
-import SphereLib.Internal.Region.SHELLTRANS3
-import SphereLib.Internal.Region.POLYLAW2
-import SphereLib.Internal.Region.SEPCAPSLAW
-import SphereLib.Internal.Region.CAPHOLESLAW
-import SphereLib.Internal.Region.PGLAW
-import SphereLib.Internal.Region.C2LAW2
+import SphereLib.Internal.Region.RegionShellPlungeLaw
+import SphereLib.Internal.Region.RegionMomentShellTransfer
+import SphereLib.Internal.Region.SimplePolygonPlungeLaw
+import SphereLib.Internal.Region.SeparatedCapsPlungeLaw
+import SphereLib.Internal.Region.CapWithHolesPlungeLaw
+import SphereLib.Internal.Region.PolygonPlungeLaw
+import SphereLib.Internal.Region.C2DomainPlungeLaw
 
 /-!
 # The plunge law for regions on the sphere
@@ -47,7 +47,7 @@ theorem regionPlunge_law :
         (fun L : ℕ => ((Finset.univ.filter (fun i => ε < (hH L).eigenvalues i ∧ (hH L).eigenvalues i < 1 - ε)).card : ℝ) /
           (L * Real.log L))
         Filter.atTop (nhds (P / Real.pi ^ 3 * Real.log ((1 - ε) / ε))) :=
-  SphereLib.Internal.Region.SHELLLAW3.main
+  SphereLib.Internal.Region.RegionShellPlungeLaw.main
 
 /-- Under the same geometric hypotheses, each positive-order moment of `G - G²`
 agrees with the hemisphere's moment times `P/(2π)`, up to an error of order `o(L log L)`. -/
@@ -58,7 +58,7 @@ theorem regionMoment_transfer :
         (fun L : ℕ => (regionMoment Ω L n -
           P / (2 * Real.pi) * regionMoment {p : ℝ × ℝ | p.1 ≤ Real.pi / 2} L n) / (L * Real.log L))
         Filter.atTop (nhds 0) :=
-  SphereLib.Internal.Region.SHELLTRANS3.main
+  SphereLib.Internal.Region.RegionMomentShellTransfer.main
 
 /-- For a convex spherical polygon with distinct, strictly turning vertices in an open
 hemisphere, the plunge law uses the sum of the geodesic edge lengths. -/
@@ -75,7 +75,7 @@ theorem convexPolygonPlunge_law :
         (fun L : ℕ => ((Finset.univ.filter (fun i => ε < (hH L).eigenvalues i ∧ (hH L).eigenvalues i < 1 - ε)).card : ℝ) /
           (L * Real.log L))
         Filter.atTop (nhds (P / Real.pi ^ 3 * Real.log ((1 - ε) / ε))) :=
-  SphereLib.Internal.Region.POLYLAW2.main
+  SphereLib.Internal.Region.SimplePolygonPlungeLaw.main
 
 /-- For a nonempty finite union of caps with positive pairwise gaps, each cap contributes
 its boundary length `2π sin Θ` to the perimeter in the plunge law. -/
@@ -90,7 +90,7 @@ theorem separatedCapsPlunge_law :
         (fun L : ℕ => ((Finset.univ.filter (fun i => ε < (hH L).eigenvalues i ∧ (hH L).eigenvalues i < 1 - ε)).card : ℝ) /
           (L * Real.log L))
         Filter.atTop (nhds (P / Real.pi ^ 3 * Real.log ((1 - ε) / ε))) :=
-  SphereLib.Internal.Region.SEPCAPSLAW.main
+  SphereLib.Internal.Region.SeparatedCapsPlungeLaw.main
 
 /-- For a cap with strictly interior, positively separated cap holes, the perimeter in
 the plunge law is the outer circle length plus all the hole circle lengths. -/
@@ -108,7 +108,7 @@ theorem capWithHolesPlunge_law :
         (fun L : ℕ => ((Finset.univ.filter (fun i => ε < (hH L).eigenvalues i ∧ (hH L).eigenvalues i < 1 - ε)).card : ℝ) /
           (L * Real.log L))
         Filter.atTop (nhds (P / Real.pi ^ 3 * Real.log ((1 - ε) / ε))) :=
-  SphereLib.Internal.Region.CAPHOLESLAW.main
+  SphereLib.Internal.Region.CapWithHolesPlungeLaw.main
 
 /-- A single cap of angular radius `Θ` about any unit vector has the plunge law with
 perimeter `2π sin Θ`. -/
@@ -148,7 +148,7 @@ theorem simplePolygonPlunge_law :
     (fun L : ℕ => ((Finset.univ.filter (fun i => ε < (hH L).eigenvalues i ∧ (hH L).eigenvalues i < 1 - ε)).card : ℝ) /
       (L * Real.log L))
     Filter.atTop (nhds (P / Real.pi ^ 3 * Real.log ((1 - ε) / ε))) :=
-  SphereLib.Internal.Region.PGLAW.main
+  SphereLib.Internal.Region.PolygonPlungeLaw.main
 
 /-- For a region `{f ≥ 0}` with `f` of class `C²`, first and second derivatives bounded on
 the sphere and a tangential derivative at least `l > 0` on the zero set, the plunge law
@@ -171,6 +171,6 @@ theorem c2DomainPlunge_law :
     (fun L : ℕ => ((Finset.univ.filter (fun i => ε < (hH L).eigenvalues i ∧ (hH L).eigenvalues i < 1 - ε)).card : ℝ) /
       (L * Real.log L))
     Filter.atTop (nhds (P / Real.pi ^ 3 * Real.log ((1 - ε) / ε))) :=
-  SphereLib.Internal.Region.C2LAW2.main
+  SphereLib.Internal.Region.C2DomainPlungeLaw.main
 
 end SphereLib.Slepian

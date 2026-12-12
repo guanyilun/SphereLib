@@ -1,0 +1,87 @@
+import Mathlib
+import SphereLib.Internal.Foundations.LibraryPrelude
+import SphereLib.Internal.Foundations.LegendreOrthogonalityTransfer.Defs
+import SphereLib.Internal.Foundations.LegendreOrthogonalityTransfer.ShiftedLegendreOrthogonality
+import SphereLib.Internal.Foundations.LegendreOrthogonalityTransfer.WeightedPolynomialBoundaryVanishing
+import SphereLib.Internal.Foundations.LegendreOrthogonalityTransfer.PolynomialRepeatedIntegrationByParts
+import SphereLib.Internal.Foundations.LegendreOrthogonalityTransfer.LegendreTransferCoefficientFormula
+open SphereLib.Internal.Foundations.LegendreOrthogonalityTransfer.Defs
+
+/-! leaf H0_h0_gram_quad of blueprint H0 -/
+
+namespace SphereLib.Internal.Foundations.LegendreOrthogonalityTransfer.LegendreGramQuadraticIdentity
+
+theorem h0Gram_complex_identity {ι : Type} [Fintype ι] (f : ι → ℝ → ℝ)
+    (hf : ∀ i, Continuous (f i)) (a b : ℝ) (c : ι → ℂ) :
+    dotProduct (star c) (Matrix.mulVec (SphereLib.Internal.Foundations.LegendreOrthogonalityTransfer.Defs.h0Gram f a b) c) =
+      ∫ x in a..b, (‖∑ i, c i * (f i x : ℂ)‖ ^ 2 : ℂ) := by
+  classical
+  have hcont (i j : ι) : Continuous (fun x : ℝ =>
+      star (c i) * ((f i x * f j x : ℝ) : ℂ) * c j) := by
+    fun_prop
+  have hint (i j : ι) : IntervalIntegrable
+      (fun x : ℝ => star (c i) * ((f i x * f j x : ℝ) : ℂ) * c j)
+      MeasureTheory.volume a b :=
+    Continuous.intervalIntegrable (hcont i j) a b
+  have hscont (i : ι) : Continuous (fun x : ℝ =>
+      ∑ j, star (c i) * ((f i x * f j x : ℝ) : ℂ) * c j) := by
+    fun_prop
+  have hsint (i : ι) : IntervalIntegrable
+      (fun x : ℝ => ∑ j, star (c i) * ((f i x * f j x : ℝ) : ℂ) * c j)
+      MeasureTheory.volume a b :=
+    Continuous.intervalIntegrable (hscont i) a b
+  have hsum :
+      (∑ i, ∑ j, star (c i) *
+        (((∫ x in a..b, f i x * f j x) : ℝ) : ℂ) * c j) =
+      ∫ x in a..b, ∑ i, ∑ j,
+        star (c i) * ((f i x * f j x : ℝ) : ℂ) * c j := by
+    symm
+    rw [intervalIntegral.integral_finsetSum (s := Finset.univ)
+      (fun i hi => hsint i)]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [intervalIntegral.integral_finsetSum (s := Finset.univ)
+      (fun j hj => hint i j)]
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [intervalIntegral.integral_mul_const]
+    rw [intervalIntegral.integral_const_mul]
+    rw [intervalIntegral.integral_ofReal]
+  calc
+    dotProduct (star c) (Matrix.mulVec
+        (SphereLib.Internal.Foundations.LegendreOrthogonalityTransfer.Defs.h0Gram f a b) c) =
+        ∑ i, ∑ j, star (c i) *
+          (((∫ x in a..b, f i x * f j x) : ℝ) : ℂ) * c j := by
+      simp [dotProduct, Matrix.mulVec,
+        SphereLib.Internal.Foundations.LegendreOrthogonalityTransfer.Defs.h0Gram, Finset.mul_sum,
+        mul_assoc]
+    _ = ∫ x in a..b, ∑ i, ∑ j,
+        star (c i) * ((f i x * f j x : ℝ) : ℂ) * c j := hsum
+    _ = ∫ x in a..b, (‖∑ i, c i * (f i x : ℂ)‖ ^ 2 : ℂ) := by
+      apply intervalIntegral.integral_congr
+      intro x hx
+      change (∑ i, ∑ j, star (c i) * ((f i x * f j x : ℝ) : ℂ) * c j) =
+        (‖∑ i, c i * (f i x : ℂ)‖ ^ 2 : ℂ)
+      rw [← Complex.ofReal_pow, ← Complex.normSq_eq_norm_sq,
+        Complex.normSq_eq_conj_mul_self]
+      simp [Complex.conj_ofReal, Finset.sum_mul, Finset.mul_sum,
+        mul_assoc, mul_left_comm, mul_comm]
+
+theorem main {ι : Type} [Fintype ι] (f : ι → ℝ → ℝ)
+    (hf : ∀ i, Continuous (f i)) (a b : ℝ) (c : ι → ℂ) :
+    RCLike.re (dotProduct (star c)
+      (Matrix.mulVec (SphereLib.Internal.Foundations.LegendreOrthogonalityTransfer.Defs.h0Gram f a b) c)) =
+      ∫ x in a..b, ‖∑ i, c i * (f i x : ℂ)‖ ^ 2 := by
+  have h := h0Gram_complex_identity f hf a b c
+  have hr := congrArg RCLike.re h
+  have hpow :
+      (∫ x in a..b, (‖∑ i, c i * (f i x : ℂ)‖ : ℂ) ^ 2) =
+        ∫ x in a..b, ((‖∑ i, c i * (f i x : ℂ)‖ ^ 2 : ℝ) : ℂ) := by
+    apply intervalIntegral.integral_congr
+    intro x hx
+    exact (Complex.ofReal_pow _ _).symm
+  rw [hpow, intervalIntegral.integral_ofReal] at hr
+  simpa using hr
+
+
+end SphereLib.Internal.Foundations.LegendreOrthogonalityTransfer.LegendreGramQuadraticIdentity
